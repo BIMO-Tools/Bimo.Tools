@@ -211,6 +211,16 @@ For commands that declare settings, the Toolbar generates the usual command/pres
 
 For a command without settings, omit `SettingsType` and its `ISettings<T>` argument. Do not manufacture a business settings class solely to support an agent trial.
 
+### Explicit input kinds in SDK 2.0.0
+
+Use `Bimo.Tools.Attributes.Inputs.BimoInputAttribute` with `BimoInputKind`
+for specialized editors (e.g. `FilePath`, `DirectoryPath`,
+`WallTypeSelection`, `CustomSelection`). Labels and descriptions continue
+to use standard display annotations. Optional JSON metadata configures the
+kind; custom options keep the stable `Item` separate from the label `Name`.
+Native C# settings do not need a Dynamo node binding. Rebuild affected DLLs
+against the matching new SDK/host; this API is not in published 1.4.1.
+
 ## Per-invocation services
 
 Use the public `[BimoService]` attribute when the command DLL needs its own DI-backed service. An implementation can be `internal` but must have a **public constructor**; the interface used by a public entrypoint must be public.
