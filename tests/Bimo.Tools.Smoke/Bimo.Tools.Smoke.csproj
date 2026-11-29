@@ -6,6 +6,9 @@
     <Nullable>enable</Nullable>
     <UsePublishedPackage Condition="'$(UsePublishedPackage)' == ''">true</UsePublishedPackage>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(UsePublishedPackage)' == 'false'">
+    <DefineConstants>$(DefineConstants);BIMO_SOURCE_SNAPSHOT</DefineConstants>
+  </PropertyGroup>
   <ItemGroup Condition="'$(UsePublishedPackage)' == 'false'">
     <ProjectReference Include="../../Bimo.Tools.csproj" />
   </ItemGroup>

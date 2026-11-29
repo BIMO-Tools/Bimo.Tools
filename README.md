@@ -91,7 +91,7 @@ Public CI tests the current SDK source and the separately pinned **NuGet 1.3.0**
 
 This repository is a **reviewed public snapshot** extracted from the private BIMO monorepo, which remains the source of truth during the current extraction stage.
 
-- The public `Bimo.Tools.csproj` is synchronized from reviewed private SDK source and targets **1.4.1** in this snapshot.
+- This source snapshot builds the **2.0.0** SDK with the new [settings input contract](docs/command-authoring.md#explicit-input-kinds-in-sdk-200). Use a host built and verified with that contract.
 - The Hello BIMO sample and published-package smoke test remain pinned to **1.3.0** until a matching 1.4.x host is tested.
 - **NuGet publication is independent of source synchronization.** The snapshot and its `SOURCE.json` provenance do not prove binary identity with a previously published NuGet package or compatibility with an installed host.
 

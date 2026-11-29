@@ -1,19 +1,15 @@
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace Bimo.Tools.Attributes;
+namespace Bimo.Tools.Attributes.Inputs;
 
-[AttributeUsage(AttributeTargets.Property)]
-public sealed class DynamoInputAttribute(
-    string nodeId,
-    DynamoInputKind kind,
-    string label,
+[AttributeUsage(AttributeTargets.Property, Inherited = true, AllowMultiple = false)]
+public sealed class BimoInputAttribute(
+    BimoInputKind kind,
     string? metadataJson = null
 ) : Attribute
 {
-    public string NodeGuid { get; } = nodeId;
-    public DynamoInputKind Kind { get; } = kind;
-    public string Label { get; } = label;
+    public BimoInputKind Kind { get; } = kind;
     public string? MetadataJson { get; } = metadataJson;
 
     // ленивый кэш распарсенного JSON объекта
@@ -197,78 +193,4 @@ public sealed class DynamoInputAttribute(
 
         return dict;
     }
-}
-
-public static class DynamoInputMetadataKeys
-{
-    public const string SelectedIndex = "selectedIndex";
-    public const string CustomItems = "customItems"; // [{Name, Item}, ...]
-
-    public const string MinimumValue = "min";
-    public const string MaximumValue = "max";
-    public const string StepValue = "step";
-    public const string NumberType = "numberType";
-
-    public const string SelectedCategory = "selectedCategory";
-
-    public const string FilePathFilter = "filePathFilter";
-}
-
-public enum DynamoInputKind
-{
-    Unknown,
-
-    // Core primitive inputs
-    String,
-    Boolean,
-    Number,
-    Integer,
-    DateTime,
-    Color,
-    FilePath,
-    DirectoryPath,
-    CustomSelection,
-
-    // Revit dropdown selections
-    CategorySelection,
-    LevelSelection,
-    ViewSelection,
-    ViewFamilyTypeSelection,
-    SheetSelection,
-
-    WallTypeSelection,
-    FloorTypeSelection,
-    RoofTypeSelection,
-    CeilingTypeSelection,
-
-    FamilyTypeSelection, // DSRevitNodesUI.FamilyTypes
-    ElementClassSelection, // DSRevitNodesUI.ElementTypes (Element Classes)
-
-    StructuralColumnTypeSelection,
-    StructuralFramingTypeSelection,
-
-    // Host selections
-    ElementSelection,
-    ElementsSelection,
-    ElementByCategorySelection,
-    ElementsByCategorySelection,
-
-    FaceSelection,
-    FacesSelection,
-
-    EdgeSelection,
-    EdgesSelection,
-
-    PointOnFaceSelection,
-    ReferenceOnElementSelection,
-    UVOnFaceSelection,
-
-    DividedSurfaceFamiliesSelection,
-
-    // Other dropdown selections (например AdvanceSteel / сторонние)
-    DropdownSelection,
-
-    // Append new kinds to preserve existing serialized numeric values.
-    FilledRegionTypeSelection,
-    ScopeBoxSelection,
 }

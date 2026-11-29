@@ -4,6 +4,10 @@ using Bimo.MyUserCommands;
 using Bimo.Tools.Attributes;
 using Bimo.Tools.Commands;
 using Bimo.Tools.Services;
+#if BIMO_SOURCE_SNAPSHOT
+using Bimo.Tools.Attributes.Inputs;
+#endif
+
 
 var command = typeof(ExampleCommand).GetMethod(nameof(ExampleCommand.Execute))!;
 var attribute = command.GetCustomAttribute<BimoAttribute>();
@@ -51,14 +55,13 @@ Assert(
     "Formatting preserves the settings snapshot"
 );
 
-var meta = new DynamoInputAttribute(
-    "",
-    DynamoInputKind.ScopeBoxSelection,
-    "Scope Box",
-    "{\"min\":2}"
-);
-Assert(meta.GetMetaInt("min") == 2, "DynamoInput metadata");
-Assert(meta.GetMetaInt("missing", 10) == 10, "DynamoInput metadata fallback");
+#if BIMO_SOURCE_SNAPSHOT
+var meta = new BimoInputAttribute(BimoInputKind.ScopeBoxSelection, "{\"min\":2}");
+Assert(meta.GetMetaInt("min") == 2, "BimoInput metadata");
+Assert(meta.GetMetaInt("missing", 10) == 10, "BimoInput metadata fallback");
+var binding = new DynamoNodeBindingAttribute("2f468b2c-9de8-4ae9-9c2f-cbd848b33f29");
+Assert(Guid.TryParse(binding.NodeGuid, out _), "Dynamo node binding contract");
+#endif
 
 var manager = new FakeTransactionManager();
 var executed = false;
@@ -98,7 +101,7 @@ foreach (var status in Enum.GetValues<Bimo.Tools.Commands.CommandStatus>())
     var outcome = new Bimo.Tools.Commands.CommandStatusReport(status, "Outcome");
     Assert(outcome.Status == status && outcome.Summary == "Outcome", "Status-only report");
 }
-Console.WriteLine("Bimo.Tools 1.3.0 smoke checks passed.");
+Console.WriteLine("Bimo.Tools smoke checks passed.");
 
 static void Assert(bool condition, string name)
 {
