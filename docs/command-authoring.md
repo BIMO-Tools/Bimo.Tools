@@ -221,6 +221,11 @@ kind; custom options keep the stable `Item` separate from the label `Name`.
 Native C# settings do not need a Dynamo node binding. Rebuild affected DLLs
 against the matching new SDK/host; this API is not in published 1.4.1.
 
+The `Template` input kind and `templateDefinition` metadata key are
+available in SDK source for matching hosts. The initial `ApartmentNumber`
+definition is reserved for the built-in Rooming settings; arbitrary external
+definitions, reflection and script execution are not supported.
+
 ## Per-invocation services
 
 Use the public `[BimoService]` attribute when the command DLL needs its own DI-backed service. An implementation can be `internal` but must have a **public constructor**; the interface used by a public entrypoint must be public.
