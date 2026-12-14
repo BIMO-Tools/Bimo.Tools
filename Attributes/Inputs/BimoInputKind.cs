@@ -60,4 +60,5 @@ public enum BimoInputKind
     Categories,
     ParameterName,
     CodeBlock,
+    Template,
 }

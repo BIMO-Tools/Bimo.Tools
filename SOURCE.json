@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_commit": "70a5557561d0b67e449b764da8b6588fc6f1b366",
+  "source_commit": "7db328d1755852b5329a730f10bcbefda296c4e9",
   "source_subdirectory": "src/Bimo.Tools",
   "source_of_truth": "private BIMO monorepo (stage 1)",
   "nuget_publication": "not performed by public snapshot CI",
@@ -15,9 +15,10 @@
     "Attributes/DisplayNameRuAttribute.cs": "b9dedd685def8d2129524aa1b97ddba781fb7ed299fb029b1bbcc8e4ef36141a",
     "Attributes/DynamoNodeBindingAttribute.cs": "37bf3b27ef8a0e5f87f7502a16a0b5ddb956578ddecc9d9c7ffb094518f24dcc",
     "Attributes/Inputs/BimoInputAttribute.cs": "5d2a7a69d4bc74a9fd54c433b52393f26fd014be6756c2d4acdd29e87072918e",
-    "Attributes/Inputs/BimoInputKind.cs": "c3af2d55504ae8e8a59fb2d563b0db59f7c1ec54e2f57e98fb623dfdeb84375f",
-    "Attributes/Inputs/BimoInputMetadataKeys.cs": "48a7ff23aa185dbfd1bfccdf8c558fa7610fe530aed39557c38409d64569a99c",
+    "Attributes/Inputs/BimoInputKind.cs": "9b72d6ca13f0498ed61896160f19216f491ea533240e51ad913d4263573db57b",
+    "Attributes/Inputs/BimoInputMetadataKeys.cs": "cb440974b5affd8dedd07df5e24422b0f29a30fd25a028c015db2eefa534e59b",
     "Attributes/Inputs/ParameterConstraints.cs": "4da313c6c574e7696c891feedafe6cd34780c1a3549100d274e3540bd4b4397f",
+    "Attributes/Reports/ReportAttributes.cs": "50323c709cb7fd4052f7ce084c0296e3141bafa8b1edf2580708180b0c8927d4",
     "Attributes/VisibleWhenAttribute.cs": "1d309489df62f3a8c286b8ec98fdb598b647d95297b0b218ccad4b648d20cb71",
     "Bimo.Tools.csproj": "9004f917ab2a022a6974c67d017b9ed79cb6492fb7842dfe5c6edc4168057cd2",
     "CONTRIBUTING.md": "88c651c54c8ead5b7f51bac0b882517522b215ee1e993c823b17dcfac1a07f15",
@@ -39,11 +40,11 @@
     "Services/TransactionExecutionResultExtensions.cs": "e3fd9a260ab5b023783d61c916576a5f6bd56c535e8168b3be10bab1c98c5cd0",
     "Services/TransactionExecutionStatus.cs": "0c83931abc5b064fa5f825a9cc8bee4493736b4df850ac08f317b7b464c946eb",
     "Services/TransactionManagerExtensions.cs": "935c4fa9aecce1855adc46d5d7b94c66696c24d47041847b3c2744673b177542",
-    "docs/command-authoring.md": "1fd0810e6bdb9b1d0089f8cba25e983d881cff1b3be685e864a19acb1f1c1d3d",
+    "docs/command-authoring.md": "89a9204a5d795464fda9a9ec77859a8ed59bc6e8648a599001c2af37c128eec5",
     "docs/quick-start.md": "8c6a8699e292674fdf53b21c193508b3e0cccfba8f559c607c89785295d3529c",
     "examples/HelloBimo/HelloBimo.csproj": "1988ccafe8394c240456db65ce1ab7264b9f02a6ea8874edbeb1ee65a5145764",
     "examples/HelloBimo/HelloBimoCommand.cs": "294a353d66fa8300cac3429b7e529e305a1937ddaaf17fbe45509f0a15157c21",
     "tests/Bimo.Tools.Smoke/Bimo.Tools.Smoke.csproj": "53833a034d0024c25bd5f8d76e600255d8314bd6ce941c64f7a6b6e43f348970",
-    "tests/Bimo.Tools.Smoke/Program.cs": "b9f720c5029385ba943afe4edba706a900abe51fa10602e09765d673885dcdb6"
+    "tests/Bimo.Tools.Smoke/Program.cs": "2f49a8e56af86ba6d2db0bd43fdee7ecb5681621fa8b7886356fb7635a095b18"
   }
 }
