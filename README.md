@@ -13,10 +13,10 @@ It provides command attributes, settings metadata, and host-provided service int
 
 ## Install the SDK
 
-The latest published package is **Bimo.Tools 1.4.1**. Use it only with an installed BIMO host verified for its contracts, including the 1.4 expected-error handling:
+Use **Bimo.Tools 2.1.0** for [extended command reports](docs/command-authoring.md#extended-reports-sdk-210). These reports require **BIMO Toolbar 0.51.0-beta or newer**.
 
 ```xml
-<PackageReference Include="Bimo.Tools" Version="[1.4.1]" />
+<PackageReference Include="Bimo.Tools" Version="[2.1.0]" />
 ```
 
 For the **documented BIMO Toolbar 0.46.0 baseline**, continue using SDK **1.3.0** and the matching [Hello BIMO Quick Start](docs/quick-start.md) until you have verified a newer host. Restore packages from nuget.org without private repository access.
@@ -32,6 +32,8 @@ For the **documented BIMO Toolbar 0.46.0 baseline**, continue using SDK **1.3.0*
 | **1.3.0** | Supported by **Toolbar 0.46.0**. Includes resource-backed command descriptions, invocation-scoped client services, and project-document requirements checked before settings and service activation. |
 | **1.4.0** | Introduces `CommandInputException` for expected, user-correctable errors; requires an updated host that recognizes this exception as `Failed` rather than `Cancelled`. |
 | **1.4.1** | Documentation/README refresh of 1.4.0. Requires the same matching 1.4-compatible host; no new SDK API is introduced by this patch release. |
+| **2.0.0** | Unifies settings metadata under `BimoInputAttribute`. Rebuild affected 1.x commands after migrating their input attributes. |
+| **2.1.0** | Adds extended report attributes and additional settings metadata. **Toolbar 0.51.0-beta** is the minimum for the extended report renderer. |
 
 The [BIMO release notes](https://bimo.tools/releases) document installed Toolbar versions. The previously verified 0.46.0/1.3.0 pairing does **not** prove 1.4.x host compatibility. Verify the deployed host before upgrading command DLLs. Installing the SDK alone does **not** grant AI-agent execution permission.
 
