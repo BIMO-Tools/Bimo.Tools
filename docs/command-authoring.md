@@ -221,6 +221,11 @@ kind; custom options keep the stable `Item` separate from the label `Name`.
 Native C# settings do not need a Dynamo node binding. Rebuild affected DLLs
 against the matching new SDK/host; this API is not in published 1.4.1.
 
+The `Template` input kind and `templateDefinition` metadata key are
+available in SDK source for matching hosts. The initial `ApartmentNumber`
+definition is reserved for the built-in Rooming settings; arbitrary external
+definitions, reflection and script execution are not supported.
+
 ## Per-invocation services
 
 Use the public `[BimoService]` attribute when the command DLL needs its own DI-backed service. An implementation can be `internal` but must have a **public constructor**; the interface used by a public entrypoint must be public.
@@ -253,6 +258,56 @@ A static command can return `void` for a simple operation, or return a public co
 `CommandReport` also supports additional details and selectable element UniqueIds. Only report genuinely persistent elements as selectable results; an element created during a rolled-back trial must **not** be presented as a surviving model change.
 
 For a command that requires an active Revit project, add `RequiredDocument = CommandDocumentRequirement.Project` to `[Bimo]`. This rejects no-document and family-document contexts **before** settings or client service activation. The default is `None`; SDK 1.4.1 still exposes only `None` and `Project`.
+
+### Extended reports (SDK 2.1.0)
+
+With **BIMO Toolbar 0.51.0-beta or newer**, you can annotate the public
+properties of a concrete `CommandReport` from `Bimo.Tools.Attributes.Reports`.
+A metric can link to a detail property using `nameof`. A table enumerates rows
+with `ReportColumn` properties. Use `ReportElements` on a row property that
+returns the UniqueIds of persistent elements in the source document.
+
+```csharp
+using System.Collections.Generic;
+using System.ComponentModel;
+using Bimo.Tools.Attributes.Reports;
+using Bimo.Tools.Commands;
+
+public sealed class AreaCheckReport : CommandReport
+{
+    public override string Title => "Area check";
+    public override string Summary => "Areas checked against the schedule.";
+
+    [DisplayName("Areas checked")]
+    [ReportMetric(DetailProperty = nameof(Rows))]
+    public int AreaCount => Rows.Count;
+
+    [ReportTable]
+    public IReadOnlyList<AreaRow> Rows { get; }
+
+    public AreaCheckReport(IReadOnlyList<AreaRow> rows) => Rows = rows;
+}
+
+public sealed class AreaRow
+{
+    [ReportColumn]
+    public string Name { get; }
+
+    [DisplayName("Measured area")]
+    [ReportColumn(Unit = "m²", Format = "N2")]
+    public double SquareMeters { get; }
+
+    public AreaRow(string name, double squareMeters)
+    {
+        Name = name;
+        SquareMeters = squareMeters;
+    }
+}
+```
+
+Use `ReportText` for a text section and `ReportList` for a sequence of text
+items. Set `Severity` on a metric or section to highlight warnings or errors
+while keeping `CommandReport.Status` aligned with the actual operation outcome.
 
 ## Expected input errors (SDK 1.4+)
 

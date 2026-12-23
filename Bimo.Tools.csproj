@@ -8,7 +8,7 @@
 		
 		<AssemblyVersion>1.0.0.0</AssemblyVersion>
 		<FileVersion>$(AssemblyVersion)</FileVersion>
-		<PackageVersion>2.0.0</PackageVersion>
+		<PackageVersion>2.1.0</PackageVersion>
 		<Version>$(PackageVersion)</Version>
 		
 		<Authors>BIMO Tools</Authors>
@@ -20,6 +20,7 @@
 		<RepositoryUrl>https://github.com/BIMO-Tools/Bimo.Tools</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageReleaseNotes>Adds structured command report attributes and additional settings metadata. Extended reports require BIMO Toolbar 0.51.0-beta or newer.</PackageReleaseNotes>
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<NoWarn>$(NoWarn);1591</NoWarn>

@@ -59,6 +59,11 @@ Assert(
 var meta = new BimoInputAttribute(BimoInputKind.ScopeBoxSelection, "{\"min\":2}");
 Assert(meta.GetMetaInt("min") == 2, "BimoInput metadata");
 Assert(meta.GetMetaInt("missing", 10) == 10, "BimoInput metadata fallback");
+var template = new BimoInputAttribute(BimoInputKind.Template, "{\"templateDefinition\":\"ApartmentNumber\"}");
+Assert((int)BimoInputKind.ScopeBoxSelection == 37 && (int)BimoInputKind.CodeBlock == 40
+    && (int)BimoInputKind.Template == 41, "Append-only input kind values");
+Assert(template.GetMetaString(BimoInputMetadataKeys.TemplateDefinition) == "ApartmentNumber",
+    "Template definition metadata");
 var binding = new DynamoNodeBindingAttribute("2f468b2c-9de8-4ae9-9c2f-cbd848b33f29");
 Assert(Guid.TryParse(binding.NodeGuid, out _), "Dynamo node binding contract");
 #endif
